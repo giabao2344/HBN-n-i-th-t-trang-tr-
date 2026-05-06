@@ -1,22 +1,30 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8"> <!-- Thiết lập bảng mã tiếng Việt -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive trên mobile -->
     <title>About Us - HBN Atelier</title>
+    <!-- Import Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Import icon Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Import thư viện animation AOS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Import font chữ -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    /* Style chung toàn trang */
     <style>
         body { font-family: 'Montserrat', sans-serif; background-color: #fdfcfb; color: #1a1a1a; }
+        /* Font chữ tiêu đề */
         .serif { font-family: 'Cormorant+Garamond', serif; }
+        /* Màu nền kem */
         .bg-cream { background-color: #F4F1EE; }
+        /* Hiệu ứng hover cho button */
         .btn-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
     </style>
 </head>
 <body>
-
+    <!-- HEADER: Logo + Menu + Search + Auth -->
    <header class="fixed w-full z-50 bg-white/90 backdrop-blur-md px-12 py-4 flex justify-between items-center border-b border-gray-100">
         <!-- Logo -->
         <div class="text-2xl font-bold text-[#967353] serif tracking-tight">HBN</div>
@@ -46,7 +54,7 @@
     <span id="cart-badge" class="absolute -top-2 -right-2 bg-[#A07855] text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
 </a>
 
-            <!-- Auth Buttons -->
+            <!-- Nút đăng nhập / đăng ký -->
             <div class="flex items-center space-x-5">
                 <a href="#" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Log in</a>
                 <a href="#" class="bg-[#A07855] text-white px-7 py-2.5 rounded-xl text-sm font-bold btn-hover hover:bg-[#866345] shadow-lg shadow-[#A07855]/20">Sign up</a>
@@ -65,9 +73,10 @@
             </p>
         </section>
 
-        <!-- Section: Crafted with Intention -->
+        <!-- Section: Story + Image -->
         <section class="bg-cream py-24 px-12">
             <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+                <!-- Nội dung -->
                 <div class="flex-1" data-aos="fade-right">
                     <h2 class="serif text-5xl mb-8">Crafted with intention</h2>
                     <div class="space-y-6 text-gray-600 leading-relaxed">
@@ -75,6 +84,7 @@
                         <p>Today, we combine time-honored techniques with modern aesthetics, creating pieces that feel both timeless and fresh. Every item that leaves our workshop carries the mark of careful attention and genuine care.</p>
                     </div>
                 </div>
+                <!-- Hình ảnh -->
                 <div class="flex-1" data-aos="fade-left">
                     <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1000&q=80" 
                          alt="Craftsmanship" class="rounded-[2.5rem] shadow-2xl w-full h-[500px] object-cover">
@@ -89,8 +99,9 @@
                 We exist to create furniture that enriches daily life through thoughtful design and exceptional quality.
             </p>
             
-            <!-- Quality Cards -->
+            <!-- 3 giá trị -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                 <!-- Card 1 -->
                 <div class="bg-white p-12 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-shadow border border-gray-50 text-center">
                     <div class="bg-[#F9F6F3] w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-8">
                         <i data-lucide="award" class="text-[#A07855] w-8 h-8"></i>
@@ -98,7 +109,7 @@
                     <h3 class="serif text-3xl mb-4">Quality first</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">We never compromise on materials or craftsmanship. Each piece is built to last generations.</p>
                 </div>
-                
+                 <!-- Card 2 -->
                 <div class="bg-white p-12 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-shadow border border-gray-50 text-center">
                     <div class="bg-[#F9F6F3] w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-8">
                         <i data-lucide="heart" class="text-[#A07855] w-8 h-8"></i>
@@ -106,7 +117,7 @@
                     <h3 class="serif text-3xl mb-4">Sustainable practices</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">We source responsibly and design for longevity, minimizing our environmental footprint.</p>
                 </div>
-
+                 <!-- Card 3 -->
                 <div class="bg-white p-12 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-shadow border border-gray-50 text-center">
                     <div class="bg-[#F9F6F3] w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-8">
                         <i data-lucide="users" class="text-[#A07855] w-8 h-8"></i>
@@ -123,7 +134,7 @@
                 <h2 class="serif text-5xl mb-4">Meet the team</h2>
                 <p class="text-gray-400 mb-16">The talented individuals who bring Atelier's vision to life.</p>
             </div>
-            
+            <!-- Danh sách thành viên -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-7xl mx-auto">
                 <div class="group" data-aos="fade-up" data-aos-delay="100">
                     <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" 
@@ -168,9 +179,10 @@
             </div>
         </section>
     </main>
-
+    <!-- FOOTER -->
     <footer class="bg-white pt-20 pb-10 px-10 border-t border-gray-100">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <!-- Giới thiệu -->
             <div class="space-y-6">
                 <div class="text-2xl font-bold tracking-widest text-[#B88E2F]">HBN</div>
                 <p class="text-gray-400 text-xs leading-loose tracking-widest">Nơi nghệ thuật gặp gỡ không gian sống. Chúng tôi tận tâm kiến tạo những ngôi nhà đẳng cấp nhất.</p>
@@ -179,6 +191,7 @@
                     <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-xs">ig</span>
                 </div>
             </div>
+            <!-- Menu -->
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-[0.3em] mb-6">Explore</h4>
                 <ul class="text-[11px] text-gray-500 space-y-4 uppercase tracking-widest">
@@ -195,6 +208,7 @@
                     <li><a href="#" class="hover:text-black">Designers</a></li>
                 </ul>
             </div>
+            <!-- Liên hệ -->
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-[0.3em] mb-6">Contact</h4>
                 <ul class="text-[11px] text-gray-500 space-y-4 uppercase tracking-widest">
@@ -204,6 +218,7 @@
                 </ul>
             </div>
         </div>
+        <!-- Bản quyền -->
         <div class="text-center mt-20 pt-10 border-t border-gray-50 text-[10px] text-gray-400 uppercase tracking-[0.3em]">
             © 2026 HBN Interior. All rights reserved.
         </div>
@@ -211,8 +226,8 @@
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ duration: 1000, once: true });
-        lucide.createIcons();
+        AOS.init({ duration: 1000, once: true }); // Khởi tạo animation
+        lucide.createIcons(); // Hiển thị icon
     </script>
 </body>
 </html>
