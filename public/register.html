@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Register - HBN</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    body{
+      font-family:'Montserrat',sans-serif;
+      background:#f5f5f5;
+    }
+
+    .serif{
+      font-family:'Cormorant Garamond',serif;
+    }
+
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center px-4">
+
+  <!-- CARD -->
+  <div
+    class="w-full max-w-md bg-white rounded-3xl border border-gray-200 shadow-sm p-10"
+  >
+
+    <!-- TITLE -->
+    <div class="text-center mb-8">
+
+      <h1
+        class="serif text-5xl font-semibold text-gray-900 mb-2"
+      >
+        Create account
+      </h1>
+
+      <p class="text-gray-500 text-sm">
+        Join HBN interior today
+      </p>
+
+    </div>
+
+    <!-- FORM -->
+    <form id="signupForm" class="space-y-5">
+
+  <!-- Full Name -->
+  <div>
+
+    <label
+      class="block text-sm font-medium text-gray-700 mb-2"
+    >
+      Full Name
+    </label>
+
+    <div class="relative">
+
+      <i
+        data-lucide="user"
+        class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"
+      ></i>
+
+      <input
+        id="name"
+        type="text"
+        placeholder="Maya Chen"
+        required
+        class="w-full h-12 rounded-xl border border-gray-200 pl-12 pr-4 text-gray-700 outline-none focus:ring-2 focus:ring-[#B07A56] focus:border-transparent transition"
+      />
+
+    </div>
+
+  </div>
+
+
+  <!-- Email -->
+  <div>
+
+    <label
+      class="block text-sm font-medium text-gray-700 mb-2"
+    >
+      Email address
+    </label>
+
+    <div class="relative">
+
+      <i
+        data-lucide="mail"
+        class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"
+      ></i>
+
+      <input
+        id="email"
+        type="email"
+        placeholder="you@example.com"
+        required
+        class="w-full h-12 rounded-xl border border-gray-200 pl-12 pr-4 text-gray-700 outline-none focus:ring-2 focus:ring-[#B07A56] focus:border-transparent transition"
+      />
+
+    </div>
+
+  </div>
+
+
+  <!-- Password -->
+  <div>
+
+    <label
+      class="block text-sm font-medium text-gray-700 mb-2"
+    >
+      Password
+    </label>
+
+    <div class="relative">
+
+      <i
+        data-lucide="lock"
+        class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"
+      ></i>
+
+      <input
+        id="password"
+        type="password"
+        placeholder="••••••••"
+        required
+        class="w-full h-12 rounded-xl border border-gray-200 pl-12 pr-4 text-gray-700 outline-none focus:ring-2 focus:ring-[#B07A56] focus:border-transparent transition"
+      />
+
+    </div>
+
+  </div>
+
+
+  <!-- Confirm Password -->
+  <div>
+
+    <label
+      class="block text-sm font-medium text-gray-700 mb-2"
+    >
+      Confirm Password
+    </label>
+
+    <div class="relative">
+
+      <i
+        data-lucide="lock"
+        class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"
+      ></i>
+
+      <input
+        id="confirmPassword"
+        type="password"
+        placeholder="••••••••"
+        required
+        class="w-full h-12 rounded-xl border border-gray-200 pl-12 pr-4 text-gray-700 outline-none focus:ring-2 focus:ring-[#B07A56] focus:border-transparent transition"
+      />
+
+    </div>
+
+  </div>
+
+
+  <!-- Button -->
+  <button
+    type="submit"
+    class="w-full h-12 rounded-xl bg-[#A8744F] hover:bg-[#946543] text-white font-medium transition duration-300 shadow-sm"
+  >
+    Create account
+  </button>
+
+</form>
+
+    <!-- FOOTER -->
+    <p
+      class="text-center text-sm text-gray-500 mt-8"
+    >
+
+      Already have an account?
+
+      <a
+        href="login.html"
+        class="text-[#9B6B4B] font-medium hover:underline"
+      >
+        Login
+      </a>
+
+    </p>
+
+  </div>
+
+  <!-- NOTIFICATION -->
+  <div
+    id="notification"
+    class="fixed top-6 right-6 translate-x-[150%] transition-all duration-500 z-[9999]"
+  >
+
+    <div
+      id="notification-box"
+      class="bg-black text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 min-w-[300px]"
+    >
+
+      <i
+        id="notification-icon"
+        data-lucide="alert-circle"
+        class="w-5 h-5"
+      ></i>
+
+      <span
+        id="notification-text"
+        class="text-sm font-medium"
+      >
+        Notification
+      </span>
+
+    </div>
+
+  </div>
+
+  <script>
+const signupForm =
+    document.getElementById('signupForm');
+
+signupForm.addEventListener(
+    'submit',
+    async (e) => {
+
+        e.preventDefault();
+
+        const name =
+            document.getElementById('name').value;
+
+        const email =
+            document.getElementById('email').value;
+
+        const password =
+            document.getElementById('password').value;
+
+        try {
+
+            const response = await fetch(
+                'http://localhost:3000/api/auth/signup',
+                {
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            alert(data.message);
+
+            console.log(data);
+
+            if (response.ok) {
+
+                window.location.href = 'login.html';
+            }
+
+        } catch (err) {
+
+            console.log(err);
+
+            alert('Server not running');
+        }
+    }
+);
+
+    lucide.createIcons();
+
+    const API_BASE =
+      'http://localhost:3000';
+
+    // =========================
+    // REGISTER
+    // =========================
+
+    document
+      .getElementById(
+        'register-form'
+      )
+
+      .addEventListener(
+        'submit',
+
+        async (e) => {
+
+          e.preventDefault();
+
+          const name =
+            document.getElementById(
+              'name'
+            ).value;
+
+          const email =
+            document.getElementById(
+              'email'
+            ).value;
+
+          const password =
+            document.getElementById(
+              'password'
+            ).value;
+
+          if (
+            !name ||
+            !email ||
+            !password
+          ) {
+
+            showNotification(
+              'Please fill all fields',
+              'error'
+            );
+
+            return;
+          }
+
+          try {
+
+            const response =
+              await fetch(
+                `${API_BASE}/api/auth/register`,
+                {
+
+                  method:'POST',
+
+                  headers:{
+                    'Content-Type':
+                      'application/json'
+                  },
+
+                  body:JSON.stringify({
+
+                    name,
+                    email,
+                    password
+
+                  })
+
+                }
+              );
+
+            const data =
+              await response.json();
+
+            if(!response.ok){
+
+              showNotification(
+                data.message ||
+                'Register failed',
+                'error'
+              );
+
+              return;
+            }
+
+            showNotification(
+              'Account created successfully',
+              'success'
+            );
+
+            setTimeout(()=>{
+
+              window.location.href =
+                '/login.html';
+
+            },1500);
+
+          } catch(err){
+
+            console.log(err);
+
+            showNotification(
+              'Server not running',
+              'error'
+            );
+
+          }
+
+        }
+      );
+
+    // =========================
+    // NOTIFICATION
+    // =========================
+
+    function showNotification(
+      message,
+      type='success'
+    ){
+
+      const notification =
+        document.getElementById(
+          'notification'
+        );
+
+      const text =
+        document.getElementById(
+          'notification-text'
+        );
+
+      const box =
+        document.getElementById(
+          'notification-box'
+        );
+
+      const icon =
+        document.getElementById(
+          'notification-icon'
+        );
+
+      text.innerText = message;
+
+      if(type === 'success'){
+
+        box.className =
+          'bg-green-500 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 min-w-[300px]';
+
+        icon.setAttribute(
+          'data-lucide',
+          'check-circle'
+        );
+
+      } else {
+
+        box.className =
+          'bg-red-500 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 min-w-[300px]';
+
+        icon.setAttribute(
+          'data-lucide',
+          'alert-circle'
+        );
+
+      }
+
+      lucide.createIcons();
+
+      notification.classList.remove(
+        'translate-x-[150%]'
+      );
+
+      setTimeout(()=>{
+
+        notification.classList.add(
+          'translate-x-[150%]'
+        );
+
+      },2500);
+
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Collection - Atelier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #fdfcfb; overflow-x: hidden; }
+        .serif { font-family: 'Cormorant+Garamond', serif; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Hiệu ứng mượt cho các nút và card */
+        .btn-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .product-card:hover .btn-add { transform: scale(1.1); background-color: #000; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+.serif{
+    font-family:'Cormorant Garamond',serif;
+}
+
+
+.hero{
+    padding-top:170px;
+    padding-bottom:90px;
+    text-align:center;
+}
+
+.hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(160,120,85,0.1);
+    color:#A07855;
+    padding:12px 18px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    margin-bottom:28px;
+}
+
+.hero h1{
+    font-size:72px;
+    line-height:1;
+    margin-bottom:26px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    color:#888;
+    line-height:1.8;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-section{
+    max-width:1400px;
+    margin:auto;
+    padding:0 40px 120px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.card{
+    background:white;
+    border:1px solid #f1f1f1;
+    border-radius:32px;
+    padding:42px;
+}
+
+.card h2{
+    font-size:42px;
+    margin-bottom:32px;
+}
+
+.form-group{
+    margin-bottom:24px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:10px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.input{
+    width:100%;
+    padding:18px;
+    border-radius:18px;
+    border:1px solid #e5e7eb;
+    outline:none;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.input:focus{
+    border-color:#A07855;
+    box-shadow:0 0 0 4px rgba(160,120,85,0.1);
+}
+
+.send-btn{
+    background:#A07855;
+    color:white;
+    border:none;
+    padding:16px 34px;
+    border-radius:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.send-btn:hover{
+    background:black;
+}
+
+.info-column{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.info-item{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+}
+
+.icon-box{
+    width:56px;
+    height:56px;
+    border-radius:18px;
+    background:rgba(160,120,85,0.1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#A07855;
+}
+
+.info-item h3{
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.info-item p{
+    color:#888;
+    line-height:1.7;
+}
+
+.map{
+    overflow:hidden;
+    border-radius:32px;
+    border:1px solid #f1f1f1;
+    height:320px;
+}
+
+.map img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+    border-top:1px solid #f1f1f1;
+    padding:90px 40px 30px;
+    background:white;
+}
+
+.footer-container{
+    max-width:1400px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+.footer h4{
+    font-size:11px;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    margin-bottom:24px;
+}
+
+.footer p,
+.footer a{
+    color:#888;
+    font-size:13px;
+    line-height:2;
+    text-decoration:none;
+}
+
+.footer-bottom{
+    text-align:center;
+    border-top:1px solid #f3f3f3;
+    margin-top:70px;
+    padding-top:24px;
+    color:#aaa;
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:1100px){
+
+    .nav{
+        display:none;
+    }
+
+    .search-box{
+        display:none;
+    }
+
+    .contact-section{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:52px;
+    }
+
+    .footer-container{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+    <!-- Header -->
+  <header class="fixed w-full z-50 bg-white/90 backdrop-blur-md px-12 py-4 flex justify-between items-center border-b border-gray-100">
+        <!-- Logo -->
+        <div class="text-2xl font-bold text-[#967353] serif tracking-tight">HBN</div>
+
+        <!-- Navigation -->
+        <nav class="hidden lg:flex space-x-10 text-[11px] uppercase tracking-[0.2em] font-semibold text-gray-500">
+            <a href="index.html" class="hover:text-[#A07855] transition-colors">Home</a>
+            <a href="shop.html" class="hover:text-[#A07855] transition-colors">Shop</a>
+            <a href="About.html" class="hover:text-[#A07855] transition-colors">About</a>
+            <a href="contact.html" class="text-[#A07855] border-b-2 border-[#A07855] pb-1">Contact</a>
+        </nav>
+
+        <!-- Right Actions: Search + Auth -->
+        <div class="flex items-center space-x-8">
+            <!-- Search Bar giống ảnh 1 -->
+            <div class="relative hidden xl:block search-container">
+                <input type="text" placeholder="Search products..." 
+                       class="bg-[#F8F9FA] border border-gray-100 py-2.5 pl-5 pr-12 rounded-xl text-sm w-72 focus:outline-none focus:ring-1 focus:ring-[#A07855]/20 transition-all">
+                <span class="absolute inset-y-0 right-4 flex items-center text-gray-400">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </span>
+            </div>
+
+          
+            <!-- Cart Icon -->
+<a href="/cart.html" class="relative cursor-pointer group">
+    <i data-lucide="shopping-cart" class="w-5 h-5 text-gray-600 group-hover:text-[#A07855] transition-colors"></i>
+    <!-- ID 'cart-badge' để đồng bộ với file JS -->
+    <span id="cart-badge" class="absolute -top-2 -right-2 bg-[#A07855] text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+</a>
+
+            <!-- Auth Buttons -->
+            <div id="authSection" class="flex items-center space-x-5">
+
+  <!-- Guest -->
+  <div
+    id="guestButtons"
+    class="flex items-center space-x-5"
+  >
+
+    <a
+      href="/login.html"
+      class="text-sm font-medium text-gray-600 hover:text-black transition-colors"
+    >
+      Log in
+    </a>
+
+    <a
+      href="/register.html"
+      class="bg-[#A07855] text-white px-7 py-2.5 rounded-xl text-sm font-bold"
+    >
+      Sign up
+    </a>
+
+  </div>
+
+
+  <!-- User -->
+  <div
+    id="userBox"
+    class="hidden items-center gap-3"
+  >
+
+    <div
+      id="avatar"
+      class="w-10 h-10 rounded-full bg-[#A07855] text-white flex items-center justify-center font-semibold"
+    >
+      A
+    </div>
+
+    <div class="flex flex-col">
+
+      <span
+        id="username"
+        class="text-sm font-semibold text-gray-800"
+      >
+        User
+      </span>
+
+      <button
+        onclick="logout()"
+        class="text-xs text-gray-400 hover:text-red-500 text-left"
+      >
+        Logout
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+        </div>
+    </header>
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-badge">
+
+        <i data-lucide="mail" class="w-4 h-4"></i>
+
+        Contact us
+
+    </div>
+
+    <h1 class="serif">
+        Let's create your<br>
+        dream interior
+    </h1>
+
+    <p>
+        Have questions about our furniture or custom projects?
+        Our team is ready to help you create a timeless living space.
+    </p>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section">
+
+    <!-- FORM -->
+    <div class="card">
+
+        <h2 class="serif">
+            Send a message
+        </h2>
+
+        <form id="contactForm">
+
+            <div class="form-group">
+
+                <label>Full name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    class="input"
+                    placeholder="Your name"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    class="input"
+                    placeholder="your@email.com"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Message</label>
+
+                <textarea
+                    id="message"
+                    rows="6"
+                    class="input"
+                    placeholder="Tell us about your project..."
+                    required
+                ></textarea>
+
+            </div>
+
+            <button type="submit" class="send-btn">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- INFO -->
+    <div class="info-column">
+
+        <div class="card">
+
+            <div class="info-item">
+
+                <div class="icon-box">
+                    <i data-lucide="mail"></i>
+                </div>
+
+                <div>
+
+                    <h3>Email</h3>
+
+                    <p>
+                        hello@hbn.com
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="info-item">
+
+                <div class="icon-box">
+                    <i data-lucide="phone"></i>
+                </div>
+
+                <div>
+
+                    <h3>Phone</h3>
+
+                    <p>
+                        +84 123 456 789
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="info-item">
+
+                <div class="icon-box">
+                    <i data-lucide="map-pin"></i>
+                </div>
+
+                <div>
+
+                    <h3>Showroom</h3>
+
+                    <p>
+                        Hanoi, Vietnam<br>
+                        Open daily from 9AM - 6PM
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="map">
+
+            <img
+                src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div>
+
+            <div class="logo serif">
+                HBN
+            </div>
+
+            <p style="margin-top:20px;">
+                Where art meets interior living.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h4>
+                Explore
+            </h4>
+
+            <p>
+                <a href="shop.html">Shop</a>
+            </p>
+
+            <p>
+                <a href="About.html">About</a>
+            </p>
+
+        </div>
+
+        <div>
+
+            <h4>
+                Contact
+            </h4>
+
+            <p>
+                hello@hbn.com
+            </p>
+
+            <p>
+                +84 123 456 789
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 HBN Interior
+    </div>
+
+</footer>
+
+<!-- SCRIPTS -->
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+    duration:800,
+    once:true
+});
+
+lucide.createIcons();
+
+
+// =========================
+// LOAD CART BADGE
+// =========================
+
+async function loadCartBadge(){
+
+    try{
+
+        const res =
+            await fetch("http://localhost:3000/api/cart");
+
+        const cart = await res.json();
+
+        let total = 0;
+
+        cart.forEach(item=>{
+
+            total += Number(item.qty);
+
+        });
+
+        document.getElementById("cart-badge").innerText =
+            total;
+
+    }catch(err){
+
+        console.log(err);
+
+    }
+
+}
+
+loadCartBadge();
+
+
+// =========================
+// AUTH
+// =========================
+
+const user =
+    JSON.parse(localStorage.getItem("user"));
+
+const guestButtons =
+    document.getElementById("guestButtons");
+
+const userBox =
+    document.getElementById("userBox");
+
+if(user){
+
+    guestButtons.style.display = "none";
+
+    userBox.style.display = "flex";
+
+    document.getElementById("username").innerText =
+        user.name || "User";
+
+    document.getElementById("avatar").innerText =
+        (user.name || "U").charAt(0).toUpperCase();
+
+}
+
+
+// =========================
+// LOGOUT
+// =========================
+
+function logout(){
+
+    localStorage.removeItem("user");
+
+    window.location.reload();
+
+}
+
+
+// =========================
+// CONTACT FORM
+// =========================
+
+document
+.getElementById("contactForm")
+.addEventListener("submit",async(e)=>{
+
+    e.preventDefault();
+
+    const name =
+        document.getElementById("name").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const message =
+        document.getElementById("message").value;
+
+    try{
+
+        const res = await fetch(
+            "http://localhost:3000/api/contact",
+            {
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify({
+                    name,
+                    email,
+                    message
+                })
+            }
+        );
+
+        const data = await res.json();
+
+        alert(data.message);
+
+        document.getElementById("contactForm").reset();
+
+    }catch(err){
+
+        console.log(err);
+
+        alert("Something went wrong");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

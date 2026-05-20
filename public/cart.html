@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cart - HBN</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        body{
+            font-family:'Montserrat', sans-serif;
+            background:#fdfcfb;
+            color:#111;
+        }
+
+        .serif{
+            font-family:'Cormorant Garamond',serif;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur border-b border-gray-100 px-12 py-5 flex justify-between items-center">
+
+    <!-- LOGO -->
+    <div class="text-2xl serif text-[#A07855] font-bold">
+        HBN
+    </div>
+
+    <!-- NAV -->
+    <nav class="hidden lg:flex space-x-10 text-[11px] uppercase tracking-[0.2em] font-semibold text-gray-500">
+
+        <a href="index.html" class="hover:text-[#A07855] transition">
+            Home
+        </a>
+
+        <a href="shop.html" class="text-[#A07855]">
+            Shop
+        </a>
+
+        <a href="About.html" class="hover:text-[#A07855] transition">
+            About
+        </a>
+
+        <a href="contact.html" class="hover:text-[#A07855] transition">
+            Contact
+        </a>
+
+    </nav>
+
+    <!-- CART -->
+    <a href="cart.html" class="relative">
+
+        <i data-lucide="shopping-cart" class="w-6 h-6 text-gray-700"></i>
+
+        <span
+            id="cart-badge"
+            class="absolute -top-2 -right-2 bg-[#A07855] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center">
+
+            0
+
+        </span>
+
+    </a>
+
+</header>
+
+<!-- MAIN -->
+<main class="max-w-6xl mx-auto px-6 lg:px-10 pt-32 pb-20">
+
+    <!-- TITLE -->
+    <h1 class="serif text-4xl mb-10">
+        Shopping Cart
+    </h1>
+
+    <!-- LAYOUT -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- LEFT -->
+        <div class="lg:col-span-2">
+
+            <!-- CART ITEMS -->
+            <div  id="cart-items-container" class="space-y-5"></div>
+
+            <!-- EMPTY -->
+            <div
+                id="empty-cart"
+                class="hidden bg-white rounded-[28px] border border-gray-100 p-14 text-center">
+
+                <h2 class="text-2xl font-semibold mb-3">
+                    Your cart is empty
+                </h2>
+
+                <p class="text-gray-400 mb-8">
+                    Add products to continue shopping.
+                </p>
+
+                <a
+                    href="shop.html"
+                    class="inline-block bg-[#A07855] text-white px-7 py-3 rounded-xl font-medium hover:bg-black transition">
+
+                    Continue Shopping
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SUMMARY -->
+        <div>
+
+            <div class="bg-white border border-gray-100 rounded-[28px] p-8 sticky top-28">
+
+                <h2 class="serif text-3xl mb-8">
+                    Order summary
+                </h2>
+
+                <!-- INFO -->
+                <div class="space-y-5 text-sm">
+
+                    <div class="flex justify-between">
+
+                        <span class="text-gray-400">
+                            Subtotal
+                        </span>
+
+                     <span id="summary-subtotal">
+                       $0.00
+                     </span>
+
+                    </div>
+
+                    <div class="flex justify-between">
+
+                        <span class="text-gray-400">
+                            Tax (8%)
+                        </span>
+
+                       <span id="summary-tax">
+                           $0.00
+                        </span>
+                        
+
+                    </div>
+
+                    <div class="flex justify-between">
+
+                        <span class="text-gray-400">
+                            Shipping
+                        </span>
+
+                        <span class="text-[#A07855] font-medium">
+                            Free
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- DIVIDER -->
+                <div class="border-t border-gray-100 my-7"></div>
+
+                <!-- TOTAL -->
+                <div class="flex justify-between items-center mb-8">
+
+                    <span class="serif text-3xl">
+                        Total
+                    </span>
+
+                   <span id="summary-total"
+                 class="text-2xl serif text-[#A07855]">
+                 $0.00
+                </span>
+
+                </div>
+
+                <!-- BUTTON -->
+                <button
+                    class="w-full bg-[#A07855] text-white py-4 rounded-xl font-semibold hover:bg-black transition">
+
+                    Proceed to checkout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+<script src="cart-system.js"></script>
+<script>
+
+lucide.createIcons();
+
+const API_URL = "/api/cart";
+
+
+// ==========================
+// LOAD CART
+// ==========================
+
+async function loadCart() {
+
+    try {
+
+        const res = await fetch(API_URL);
+
+        const cart = await res.json();
+
+        renderCart(cart);
+
+    } catch (err) {
+
+        console.log(err);
+
+    }
+}
+
+
+// ==========================
+// UPDATE BADGE
+// ==========================
+
+function updateBadge(cart) {
+
+    const badge = document.getElementById("cart-badge");
+
+    const totalQty = cart.reduce((sum, item) => {
+
+        return sum + item.qty;
+
+    }, 0);
+
+    badge.textContent = totalQty;
+}
+
+
+// ==========================
+// FORMAT PRICE
+// ==========================
+
+function formatPrice(price) {
+
+    return "$" + Number(price).toFixed(2);
+
+}
+
+
+// ==========================
+// CHANGE QTY
+// ==========================
+
+async function changeQty(id, qty) {
+
+    if (qty <= 0) {
+
+        removeItem(id);
+
+        return;
+
+    }
+
+    await fetch(API_URL + "/" + id, {
+
+        method: "PUT",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            qty: qty
+        })
+
+    });
+
+    loadCart();
+
+}
+
+
+// ==========================
+// REMOVE ITEM
+// ==========================
+
+async function removeItem(id) {
+
+    await fetch(API_URL + "/" + id, {
+
+        method: "DELETE"
+
+    });
+
+    loadCart();
+
+}
+
+
+// ==========================
+// RENDER CART
+// ==========================
+
+function renderCart(cart) {
+
+    const cartItems = document.getElementById("cart-items-container");
+
+    const emptyCart = document.getElementById("empty-cart");
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+
+        emptyCart.classList.remove("hidden");
+
+    } else {
+
+        emptyCart.classList.add("hidden");
+
+    }
+
+    let subtotal = 0;
+
+    cart.forEach((item) => {
+
+        const itemTotal = item.price * item.qty;
+
+        subtotal += itemTotal;
+
+        cartItems.innerHTML += `
+
+        <div class="bg-white border border-gray-100 rounded-[28px] p-5 flex items-center gap-5 hover:shadow-sm transition">
+
+            <!-- IMAGE -->
+            <img
+                src="${item.img}"
+                class="w-24 h-24 object-cover rounded-2xl">
+
+            <!-- INFO -->
+            <div class="flex-1">
+
+                <h3 class="serif text-3xl leading-none mb-2">
+
+                    ${item.name}
+
+                </h3>
+
+                <p class="text-[#A07855] text-xl font-medium mb-4">
+
+                    ${formatPrice(item.price)}
+
+                </p>
+
+                <!-- QUANTITY -->
+                <div class="flex items-center gap-3">
+
+                    <button
+                        onclick="changeQty('${item._id}', ${item.qty - 1})"
+                        class="w-8 h-8 rounded-full border border-gray-200 text-sm hover:bg-gray-50 transition">
+
+                        -
+
+                    </button>
+
+                    <span class="text-sm font-semibold min-w-[20px] text-center">
+
+                        ${item.qty}
+
+                    </span>
+
+                    <button
+                        onclick="changeQty('${item._id}', ${item.qty + 1})"
+                        class="w-8 h-8 rounded-full border border-gray-200 text-sm hover:bg-gray-50 transition">
+
+                        +
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+            <div class="text-right">
+
+                <div class="text-2xl font-semibold mb-4">
+
+                    ${formatPrice(itemTotal)}
+
+                </div>
+
+                <button
+                    onclick="removeItem('${item._id}')"
+                    class="text-sm text-red-400 hover:text-red-600 transition">
+
+                    Remove
+
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    // TAX
+    const tax = subtotal * 0.08;
+
+    // TOTAL
+    const total = subtotal + tax;
+
+    document.getElementById("subtotal").textContent =
+        formatPrice(subtotal);
+
+    document.getElementById("tax").textContent =
+        formatPrice(tax);
+
+    document.getElementById("total").textContent =
+        formatPrice(total);
+
+    updateBadge(cart);
+
+}
+
+
+// ==========================
+// INIT
+// ==========================
+
+loadCart();
+
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>
